@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20" stylesheets="@../css/recherche-vols.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.14-internal" fx:controller="com.example.tunisair.Controller.RechercheVolController">
+    <padding>
+        <Insets bottom="25" left="25" right="25" top="25" />
+    </padding>
+
+    <!-- Header with title -->
+    <HBox alignment="CENTER" styleClass="header">
+        <Label styleClass="title" text="RECHERCHE DE VOLS">
+            <font>
+                <Font name="System Bold" size="20" />
+            </font>
+            <textFill>white</textFill>
+        </Label>
+    </HBox>
+
+    <!-- Search form -->
+    <GridPane hgap="15" styleClass="search-form" vgap="20">
+        <padding>
+            <Insets bottom="20" left="20" right="20" top="20" />
+        </padding>
+
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="120" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="250" />
+        </columnConstraints>
+
+        <!-- Row 0 -->
+        <Label styleClass="form-label" text="Origine:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="origineField" promptText="Ville ou aéroport de départ" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <!-- Row 1 -->
+        <Label styleClass="form-label" text="Destination:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="destinationField" promptText="Ville ou aéroport d'arrivée" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <!-- Row 2 -->
+        <Label styleClass="form-label" text="Date départ:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <DatePicker fx:id="dateDepartPicker" promptText="Sélectionner une date" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <!-- Row 3 - Button with right alignment -->
+        <HBox alignment="CENTER_RIGHT" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Button onAction="#handleSearch" styleClass="search-button" text="Rechercher" />
+        </HBox>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <!-- Results table -->
+    <Label styleClass="section-label" text="Résultats de recherche">
+        <font>
+            <Font name="System Bold" size="14" />
+        </font>
+        <textFill>#fcffea</textFill>
+    </Label>
+
+    <TableView fx:id="resultTable" styleClass="result-table" VBox.vgrow="ALWAYS">
+        <placeholder>
+            <Label styleClass="placeholder-label" text="Aucun vol ne correspond à votre recherche" />
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="resNumero" prefWidth="100" text="N° Vol" />
+            <TableColumn fx:id="resOrigine" prefWidth="150" text="Origine" />
+            <TableColumn fx:id="resDestination" prefWidth="150" text="Destination" />
+            <TableColumn fx:id="resHeureDepart" prefWidth="150" text="Heure départ" />
+            <TableColumn fx:id="resPrix" prefWidth="100" text="Prix" />
+        </columns>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox alignment="CENTER_RIGHT" styleClass="status-bar">
+        <Label fx:id="statusLabel" styleClass="status-text" text="Prêt" />
+    </HBox>
+</VBox>

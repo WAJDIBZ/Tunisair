@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.tunisair.Controller.AvionController"
+      spacing="20"
+      style="-fx-background-color:linear-gradient(to bottom right,#f8fafc,#e0e7ef);"
+      stylesheets="@../css/styles.css">
+
+    <!-- Titre -->
+    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 20 0 10 0;">
+        <FontIcon iconLiteral="fas-plane" iconSize="28" style="-fx-fill: #1976d2;" />
+        <Label text="Gestion des Avions" styleClass="view-title" style="-fx-font-size: 2em; -fx-font-weight: bold; -fx-text-fill: #222;"/>
+    </HBox>
+
+    <!-- Formulaire et Image -->
+    <HBox spacing="40" alignment="TOP_CENTER">
+        <!-- Card Form -->
+        <VBox spacing="18" style="-fx-background-color: white; -fx-padding: 28; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, #b0b8c1, 12, 0.2, 2, 2);">
+            <Label text="Informations Avion" style="-fx-font-size: 1.2em; -fx-font-weight: bold; -fx-text-fill: #1976d2; -fx-padding: 0 0 10 0;"/>
+            <GridPane hgap="14" vgap="14">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                    <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" minWidth="220"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                </rowConstraints>
+                <Label text="Immatriculation:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="tfImmatriculation" promptText="Généré automatiquement" 
+                          GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false" 
+                          style="-fx-opacity: 0.7;"/>
+
+                <Label text="Marque:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbMarque" promptText="Choisir marque"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Modèle:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbModele" promptText="Choisir modèle"
+                          GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Capacité:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbCapacite" promptText="Déterminée par le modèle" disable="true"
+                          GridPane.rowIndex="3" GridPane.columnIndex="1" style="-fx-opacity: 0.7;"/>
+
+                <Label text="Statut:" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cbStatut" promptText="DISPONIBLE / EN_MAINTENANCE"
+                          GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+            <!-- Boutons -->
+            <HBox spacing="16" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                <Button text="Ajouter" onAction="#handleNewAvion" styleClass="btn, btn-primary"/>
+                <Button text="Modifier" onAction="#handleEditAvion" styleClass="btn, btn-secondary"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+        <!-- Image Card -->
+        <VBox alignment="TOP_CENTER" spacing="16" style="-fx-background-color: #f4f4f4; -fx-padding: 24; -fx-border-color: #1976d2; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, #b0b8c1, 12, 0.2, 2, 2); min-width: 400;">
+            <Label text="Aperçu de l'image" style="-fx-font-size: 1.1em; -fx-font-weight: bold; -fx-text-fill: #1976d2;"/>
+            <ImageView fx:id="avionImageView" fitWidth="350" fitHeight="220" preserveRatio="true" style="-fx-effect: dropshadow(gaussian, #888, 8, 0.2, 2, 2); -fx-background-color: white; -fx-padding: 10; -fx-border-radius: 8; -fx-background-radius: 8;" />
+        </VBox>
+    </HBox>
+
+    <!-- Tableau -->
+    <Label text="Liste des Avions" style="-fx-font-size: 1.2em; -fx-font-weight: bold; -fx-text-fill: #1976d2; -fx-padding: 20 0 5 0;"/>
+    <TableView fx:id="avionTable" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, #b0b8c1, 8, 0.1, 2, 2);">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="colImmatric" text="Immatriculation" prefWidth="150"/>
+            <TableColumn fx:id="colMarque" text="Marque" prefWidth="120"/>
+            <TableColumn fx:id="colModele" text="Modèle" prefWidth="120"/>
+            <TableColumn fx:id="colCapacite" text="Capacité" prefWidth="100"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

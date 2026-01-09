@@ -1,0 +1,168 @@
+/* Tunisair Premium Flight Management - Professional & Creative Styling */
+
+* {
+    /* Palette de couleurs apaisantes */
+    -fx-primary-dark: #2A4B5C;
+    -fx-primary-main: #3A6B7E;
+    -fx-primary-light: #5B8A9D;
+    -fx-secondary-dark: #6B7C8D;
+    -fx-secondary-main: #8FA3B5;
+    -fx-secondary-light: #B5C6D3;
+    -fx-accent-color: #7EA8A3;
+    -fx-success: #5BA092;
+    -fx-warning: #E4B363;
+    -fx-white: #F8FAFC;
+    -fx-off-white: #EFF3F6;
+    -fx-light-gray: #D6E0EA;
+    -fx-dark-gray: #4A5C6C;
+    -fx-transparent-white: rgba(248, 250, 252, 0.95);
+}
+
+.main-container {
+    -fx-background-color: linear-gradient(to bottom right, -fx-off-white, -fx-white);
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(42,75,92,0.1), 20, 0, 0, 5);
+    -fx-padding: 30px;
+    -fx-border-color: -fx-light-gray;
+}
+
+/* En-tête élégant */
+.toolbar {
+    -fx-background-color: -fx-transparent-white;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: -fx-light-gray;
+    -fx-padding: 15px 20px;
+    -fx-effect: dropshadow(gaussian, rgba(42,75,92,0.05), 10, 0, 0, 3);
+}
+
+/* Boutons sophistiqués */
+.action-button {
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-font-family: "Roboto", sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.add-button {
+    -fx-background-color: -fx-primary-main;
+    -fx-text-fill: -fx-white;
+    -fx-effect: dropshadow(gaussian, rgba(42,75,92,0.1), 5, 0, 0, 2);
+}
+
+.add-button:hover {
+    -fx-background-color: -fx-primary-dark;
+}
+
+.edit-button {
+    -fx-background-color: -fx-success;
+    -fx-text-fill: -fx-white;
+}
+
+.edit-button:hover {
+    -fx-background-color: #4C887D;
+}
+
+.delete-button {
+    -fx-background-color: -fx-secondary-main;
+    -fx-text-fill: -fx-white;
+}
+
+.delete-button:hover {
+    -fx-background-color: -fx-secondary-dark;
+}
+
+/* Champ de recherche minimaliste */
+.search-field {
+    -fx-background-color: -fx-white;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-border-color: -fx-secondary-light;
+    -fx-prompt-text-fill: -fx-secondary-dark;
+    -fx-font-size: 14px;
+    -fx-padding: 8px 15px;
+    -fx-effect: innershadow(gaussian, rgba(42,75,92,0.05), 3, 0, 0, 1);
+}
+
+.search-field:focused {
+    -fx-border-color: -fx-accent-color;
+    -fx-effect: dropshadow(gaussian, rgba(126,168,163,0.1), 8, 0, 0, 2);
+}
+
+/* Tableau professionnel */
+.vol-table {
+    -fx-background-color: -fx-white;
+    -fx-background-radius: 8px;
+    -fx-border-color: -fx-light-gray;
+    -fx-effect: dropshadow(gaussian, rgba(42,75,92,0.05), 10, 0, 0, 3);
+}
+
+.vol-table .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, -fx-primary-main, -fx-primary-dark);
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+.vol-table .table-row-cell:odd {
+    -fx-background-color: -fx-off-white;
+}
+
+.vol-table .table-row-cell:selected {
+    -fx-background-color: #E3F0F3;
+}
+
+.vol-table .table-cell {
+    -fx-text-fill: -fx-dark-gray;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: -fx-light-gray;
+}
+
+/* Barre de défilement minimaliste */
+.scroll-bar .thumb {
+    -fx-background-color: -fx-secondary-light;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -fx-secondary-main;
+}
+
+/* Indicateurs de statut créatifs */
+.status-on-time {
+    -fx-text-fill: -fx-success;
+    -fx-font-weight: bold;
+}
+
+.status-delayed {
+    -fx-text-fill: -fx-warning;
+    -fx-font-weight: bold;
+}
+
+.status-cancelled {
+    -fx-text-fill: #D15C5C;
+    -fx-font-weight: bold;
+}
+
+/* Effets de transition */
+.vol-table .table-row-cell, .action-button, .search-field {
+    -fx-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Icônes modernes */
+FontIcon {
+    -fx-icon-color: -fx-primary-main;
+    -fx-icon-size: 18px;
+}
+
+/* Animation subtile */
+@keyframes fadeHighlight {
+    from { -fx-background-color: rgba(126,168,163,0.1); }
+    to { -fx-background-color: transparent; }
+}
+
+.new-entry-effect {
+    -fx-animation: fadeHighlight 1.5s ease-out;
+}

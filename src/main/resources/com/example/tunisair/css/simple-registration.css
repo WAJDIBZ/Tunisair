@@ -1,0 +1,85 @@
+/* Simple Registration Styles - Blue Theme */
+.simple-registration-root {
+    -fx-background-color: linear-gradient(to bottom, #e3f0fc 0%, #b3d1f7 100%);
+    -fx-padding: 40 0 0 0;
+}
+.registration-title {
+    -fx-font-size: 2em;
+    -fx-font-family: 'Poppins', Arial, sans-serif;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a355e;
+    -fx-padding: 0 0 20 0;
+}
+.register-type-btn {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-size: 1.2em;
+    -fx-font-family: 'Poppins', Arial, sans-serif;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8;
+    -fx-padding: 10 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #b3d1f7, 2, 0.2, 0, 2);
+    -fx-border-color: #e3f0fc;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-transition: background-color 0.2s;
+}
+.register-type-btn:hover {
+    -fx-background-color: #217dbb;
+}
+
+/* Form Styles */
+.vbox {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 30 30 20 30;
+    -fx-spacing: 12;
+    -fx-effect: dropshadow(gaussian, #bfc9d9, 8, 0.2, 0, 2);
+}
+.label {
+    -fx-font-family: 'Poppins', Arial, sans-serif;
+    -fx-font-size: 1.1em;
+    -fx-text-fill: #1a355e;
+}
+.text-field, .password-field {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #3498db;
+    -fx-border-width: 1.5;
+    -fx-font-size: 1em;
+    -fx-padding: 8 12;
+    -fx-background-color: #e3f0fc;
+}
+.button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-size: 1em;
+    -fx-font-family: 'Poppins', Arial, sans-serif;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8;
+    -fx-padding: 8 24;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #b3d1f7, 2, 0.2, 0, 2);
+    -fx-border-color: #e3f0fc;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-transition: background-color 0.2s;
+}
+.button:hover {
+    -fx-background-color: #217dbb;
+}
+.return-login-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #217dbb;
+    -fx-font-size: 1em;
+    -fx-font-family: 'Poppins', Arial, sans-serif;
+    -fx-font-weight: 600;
+    -fx-padding: 8 0 0 0;
+    -fx-underline: true;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+.return-login-btn:hover {
+    -fx-text-fill: #3498db;
+}

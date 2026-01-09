@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.tunisair.Controller.RegisterDialogController" styleClass="modal-form">
+    <content>
+        <VBox spacing="16" alignment="CENTER" style="-fx-padding: 24;">
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <ImageView fx:id="avatarImage" fitHeight="64" fitWidth="64" styleClass="avatar-thumbnail"/>
+                <Button fx:id="chooseImageBtn" text="Choisir image..."/>
+            </HBox>
+            <GridPane hgap="12" vgap="10">
+                <Label text="Nom:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nomField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Prénom:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="prenomField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label fx:id="labelLicenceOrType" text="Licence:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="licenceOrTypeField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label fx:id="labelDateOrLangue" text="Date obtention:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="dateOrLangueField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label fx:id="labelHeuresOrSecours" text="Heures vol:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="heuresOrSecoursField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="saveBtn" text="Enregistrer" defaultButton="true"/>
+                <Button fx:id="cancelBtn" text="Annuler" cancelButton="true"/>
+            </HBox>
+        </VBox>
+    </content>
+</DialogPane>

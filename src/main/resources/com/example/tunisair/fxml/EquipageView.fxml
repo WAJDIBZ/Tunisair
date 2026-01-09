@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+
+<?import java.net.URL?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.tunisair.Controller.EquipageController"
+      spacing="15" styleClass="main-container">
+
+    <stylesheets>
+        <URL value="@../css/equipage.css" />
+    </stylesheets>
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <HBox styleClass="header-container" alignment="CENTER_LEFT" spacing="15">
+        <Label text="Gestion des Équipages et des Pilotes" styleClass="header-title"/>
+        <Pane HBox.hgrow="ALWAYS" />
+
+        <!-- Recherche Équipage -->
+        <TextField fx:id="searchEquipageField" promptText="Rechercher Equipage..." styleClass="search-field"/>
+        <Button text="OK" onAction="#handleSearchEquipage" styleClass="action-button"/>
+
+        <!-- Recherche Pilote -->
+        <TextField fx:id="searchPiloteField" promptText="Rechercher Pilote..." styleClass="search-field"/>
+        <Button text="OK" onAction="#handleSearchPilote" styleClass="action-button"/>
+    </HBox>
+
+
+    <Separator styleClass="separator"/>
+
+    <HBox spacing="10" styleClass="button-container">
+        <Button text="Nouvel équipage" onAction="#handleNewEquipage" styleClass="action-button, primary-button">
+            <graphic>
+                <FontIcon iconLiteral="fas-plus-circle" iconSize="16"/>
+            </graphic>
+        </Button>
+        <Button text="Archeiver équipage" onAction="#handleDeleteEquipage" styleClass="action-button, danger-button">
+            <graphic>
+                <FontIcon iconLiteral="fas-trash" iconSize="16"/>
+            </graphic>
+        </Button>
+
+        <Button text="Ajouter membre" onAction="#handleAddMember" styleClass="action-button">
+            <graphic>
+                <FontIcon iconLiteral="fas-user-plus" iconSize="16"/>
+            </graphic>
+        </Button>
+        <Button text="Retirer membre" onAction="#handleRemoveMember" styleClass="action-button, danger-button">
+            <graphic>
+                <FontIcon iconLiteral="fas-user-minus" iconSize="16"/>
+            </graphic>
+        </Button>
+        <Pane HBox.hgrow="ALWAYS" />
+        <Button text="" styleClass="action-button, secondary-button">
+            <graphic>
+                <FontIcon iconLiteral="fas-file-export" iconSize="16"/>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS" styleClass="content-container">
+
+        <!-- Partie gauche : Équipages -->
+        <VBox spacing="10" styleClass="list-container" HBox.hgrow="ALWAYS">
+            <Label text="Équipages" styleClass="section-title"/>
+            <ListView fx:id="equipageList" VBox.vgrow="ALWAYS" styleClass="equipage-list"/>
+        </VBox>
+
+        <!-- Partie centrale : Membres d'équipage -->
+        <VBox spacing="10" styleClass="table-container" HBox.hgrow="ALWAYS">
+            <Label text="Membres d'équipage" styleClass="section-title"/>
+
+            <!-- ScrollPane  -->
+            <ScrollPane fitToHeight="true" fitToWidth="false"
+                        hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED">
+                <content>
+                    <TableView fx:id="membresTable" styleClass="membres-table">
+                        <columns>
+                            <TableColumn text="ID"      fx:id="colId"     prefWidth="80"/>
+                            <TableColumn text="Nom"     fx:id="colNom"    prefWidth="150"/>
+                            <TableColumn text="Prénom"  fx:id="colPrenom" prefWidth="150"/>
+                            <TableColumn text="Rôle"    fx:id="colRole"   prefWidth="120"/>
+                            <TableColumn text="Statut"  fx:id="colStatut" prefWidth="200" styleClass="col-statut"/>
+                        </columns>
+                    </TableView>
+                </content>
+            </ScrollPane>
+
+            <!-- Boutons Ajouter / Retirer membre -->
+
+        </VBox>
+
+
+        <!--  Gestion des pilotes -->
+        <VBox spacing="10" styleClass="pilote-container" HBox.hgrow="ALWAYS">
+            <Label text="Pilotes" styleClass="section-title"/>
+            <!-- Formulaire de saisie pour Pilote -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="tfPiloteNom" promptText="Nom" prefWidth="120"/>
+                <TextField fx:id="tfPilotePrenom" promptText="Prénom" prefWidth="120"/>
+                <TextField fx:id="tfPiloteLicence" promptText="Licence" prefWidth="140"/>
+                <DatePicker fx:id="dpPiloteDate" promptText="Date obtention"/>
+                <TextField fx:id="tfPiloteHeures" promptText="Heures de vol" prefWidth="100"/>
+
+            </HBox>
+
+            <TableView fx:id="piloteTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID" fx:id="colPiloteId" prefWidth="80"/>
+                    <TableColumn text="Nom" fx:id="colPiloteNom" prefWidth="100"/>
+                    <TableColumn text="Prénom" fx:id="colPilotePrenom" prefWidth="120"/>
+                    <TableColumn text="Licence" fx:id="colPiloteLicence" prefWidth="120"/>
+                    <TableColumn text="Date obtention" fx:id="colPiloteDate" prefWidth="120"/>
+                    <TableColumn text="Heures vol" fx:id="colPiloteHeures" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button text="Ajouter" onAction="#handleAddPilote" />
+                <Button text="Modifier" onAction="#handleEditPilote" />
+                <Button text="Supprimer" onAction="#handleDeletePilote" styleClass="danger-button"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+
+    <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+        <Label fx:id="statusLabel" text="Prêt" styleClass="status-text"/>
+        <Pane HBox.hgrow="ALWAYS" />
+        <Label text="Tunisair © 2025" styleClass="copyright-text"/>
+    </HBox>
+</VBox>

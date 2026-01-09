@@ -1,0 +1,99 @@
+.calendar-header {
+    -fx-padding: 16 0 8 0;
+    -fx-background-color: #fff;
+}
+
+.calendar-title {
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b30000;
+}
+
+.calendar-nav {
+    -fx-background-radius: 50%;
+    -fx-background-color: #f0f0f0;
+    -fx-font-size: 1.2em;
+    -fx-cursor: hand;
+}
+
+.calendar-nav:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+.calendar-grid {
+    -fx-hgap: 4;
+    -fx-vgap: 4;
+    -fx-padding: 8;
+    -fx-background-color: #f9f9fb;
+}
+
+.calendar-dow {
+    -fx-font-weight: bold;
+    -fx-text-fill: #888;
+    -fx-alignment: center;
+}
+
+.calendar-cell {
+    -fx-background-color: #fff;
+    -fx-border-color: #eee;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+    -fx-background-radius: 8;
+    -fx-min-height: 70;
+    -fx-min-width: 90;
+    -fx-alignment: top-left;
+    -fx-effect: dropshadow(gaussian, #eee, 2, 0, 0, 1);
+}
+
+.calendar-cell:hover {
+    -fx-background-color: #f5f5fa;
+    -fx-border-color: #b30000;
+}
+
+.flight-badge {
+    -fx-background-color: #b30000;
+    -fx-text-fill: #fff;
+    -fx-background-radius: 12;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 0.9em;
+    -fx-cursor: hand;
+    -fx-margin: 2 0 0 0;
+}
+
+.flight-badge:hover {
+    -fx-background-color: #d32f2f;
+}
+
+.selected-day {
+    -fx-border-color: #b30000;
+    -fx-border-width: 2;
+}
+
+.flight-details-dialog .modal-avatar {
+    -fx-background-radius: 50%;
+    -fx-effect: dropshadow(gaussian, #b30000, 2, 0, 0, 1);
+}
+
+.flight-details-dialog .flight-code {
+    -fx-font-size: 1.2em;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b30000;
+}
+
+.section-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #b30000;
+}
+
+.close-btn {
+    -fx-background-color: #b30000;
+    -fx-text-fill: #fff;
+    -fx-background-radius: 8;
+    -fx-padding: 6 18 6 18;
+    -fx-font-size: 1em;
+    -fx-cursor: hand;
+}
+
+.close-btn:hover {
+    -fx-background-color: #d32f2f;
+}

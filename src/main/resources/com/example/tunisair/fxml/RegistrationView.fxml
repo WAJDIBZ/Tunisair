@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<TabPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.tunisair.Controller.RegistrationController" styleClass="registration-tabs">
+    <tabs>
+        <Tab text="Pilotes">
+            <BorderPane>
+                <top>
+                    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="table-toolbar">
+                        <Button fx:id="addPiloteBtn" text="Ajouter" styleClass="table-action-button"/>
+                        <TextField fx:id="searchPiloteField" promptText="Rechercher par nom ou ID..." styleClass="search-field"/>
+                    </HBox>
+                </top>
+                <center>
+                    <TableView fx:id="piloteTable" styleClass="registration-table">
+                        <columns>
+                            <TableColumn fx:id="piloteIdCol" text="ID"/>
+                            <TableColumn fx:id="piloteNomCol" text="Nom"/>
+                            <TableColumn fx:id="pilotePrenomCol" text="Prénom"/>
+                            <TableColumn fx:id="piloteLicenceCol" text="Licence"/>
+                            <TableColumn fx:id="piloteDateObtCol" text="Date Obtention"/>
+                            <TableColumn fx:id="piloteHeuresCol" text="Heures Vol"/>
+                            <TableColumn fx:id="piloteImageCol" text="Image"/>
+                            <TableColumn fx:id="piloteActionsCol" text="Actions"/>
+                        </columns>
+                    </TableView>
+                </center>
+            </BorderPane>
+        </Tab>
+        <Tab text="Personnel">
+            <BorderPane>
+                <top>
+                    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="table-toolbar">
+                        <Button fx:id="addPersonnelBtn" text="Ajouter" styleClass="table-action-button"/>
+                        <TextField fx:id="searchPersonnelField" promptText="Rechercher par nom ou ID..." styleClass="search-field"/>
+                    </HBox>
+                </top>
+                <center>
+                    <TableView fx:id="personnelTable" styleClass="registration-table">
+                        <columns>
+                            <TableColumn fx:id="personnelIdCol" text="ID"/>
+                            <TableColumn fx:id="personnelNomCol" text="Nom"/>
+                            <TableColumn fx:id="personnelPrenomCol" text="Prénom"/>
+                            <TableColumn fx:id="personnelTypeCol" text="Type"/>
+                            <TableColumn fx:id="personnelLangueCol" text="Langue"/>
+                            <TableColumn fx:id="personnelSecoursCol" text="Secours"/>
+                            <TableColumn fx:id="personnelImageCol" text="Image"/>
+                            <TableColumn fx:id="personnelActionsCol" text="Actions"/>
+                        </columns>
+                    </TableView>
+                </center>
+            </BorderPane>
+        </Tab>
+    </tabs>
+</TabPane>

@@ -1,0 +1,193 @@
+/*
+ * Premium wizard card design for pilots/personnel selection
+ * - Modern glassmorphism, shadow, and accent border
+ * - Status label for availability ("Disponible" or "Occupé jusqu'au ...")
+ * - Animated hover and selection
+ */
+.card {
+    -fx-background-color: yellow !important;
+    -fx-border-color: red !important;
+    -fx-border-width: 5 !important;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 18 22 18 22;
+    -fx-min-width: 200px;
+    -fx-min-height: 200px;
+    -fx-max-width: 220px;
+    -fx-alignment: center;
+    -fx-spacing: 10;
+    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.card:hover {
+    -fx-background-color: orange !important;
+}
+
+.card-disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: not-allowed;
+    -fx-effect: dropshadow(gaussian, #bdbdbd, 2, 0.1, 0, 1);
+}
+
+.card .name-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2C4A7E;
+    -fx-padding: 2 0 0 0;
+}
+
+.card .role-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #4DB6AC;
+    -fx-padding: 0 0 2 0;
+}
+
+.card .status-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 4 0 0 0;
+    -fx-background-radius: 8;
+    -fx-background-color: #e6f4ea;
+    -fx-text-fill: #10B981;
+    -fx-alignment: center;
+    -fx-padding: 4 16 4 24;
+    -fx-background-image: url('/com/example/tunisair/images/status-available.png');
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: 6 50%;
+}
+
+.card .status-label.busy {
+    -fx-background-color: #fbeee6;
+    -fx-text-fill: #E4B363;
+    -fx-background-image: url('/com/example/tunisair/images/status-busy.png');
+}
+
+.card .status-label.unavailable {
+    -fx-background-color: #fbeaea;
+    -fx-text-fill: #D15C5C;
+    -fx-background-image: url('/com/example/tunisair/images/status-unavailable.png');
+}
+
+/* --- Premium UI/UX Tweaks --- */
+
+/* 5. Button Ripple Effect */
+.btn:pressed {
+    -fx-effect: innershadow(gaussian, #5A7EC7, 8, 0.18, 0, 0);
+}
+
+/* 6. Tooltips */
+.tooltip {
+    -fx-background-color: rgba(44, 74, 126, 0.95);
+    -fx-text-fill: #fff;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
+}
+
+/* 7. Responsive Layout */
+@media screen and (max-width: 900px) {
+    .wizard-step {
+        -fx-padding: 18 6;
+    }
+
+    .card {
+        -fx-min-width: 120px;
+        -fx-max-width: 160px;
+
+        -fx-background-color: red;
+
+    }
+}
+
+/* 8. Fade-in Animation for Steps (to be triggered in Java) */
+.wizard-step {
+    -fx-opacity: 0;
+    -fx-transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wizard-step.visible {
+    -fx-opacity: 1;
+}
+
+/* 9. Icon for cards/buttons (add .icon class for ImageView) */
+.icon {
+    -fx-fit-width: 22px;
+    -fx-fit-height: 22px;
+    -fx-margin: 0 8 0 0;
+    -fx-opacity: 0.85;
+}
+
+/* Progress bar/stepper styles */
+.wizard-progress-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 18 0 18 0;
+    -fx-spacing: 18;
+    -fx-alignment: center;
+}
+
+.wizard-progress-step {
+    -fx-background-color: #eaf1fb;
+    -fx-background-radius: 50%;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-max-width: 36px;
+    -fx-max-height: 36px;
+    -fx-alignment: center;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2C4A7E;
+    -fx-effect: dropshadow(gaussian, #b3c6e0, 4, 0.12, 0, 1);
+    -fx-border-color: #b3c6e0;
+    -fx-border-width: 2;
+    -fx-border-radius: 50%;
+    -fx-cursor: default;
+    -fx-margin: 0 2 0 2;
+}
+
+.wizard-progress-step.active {
+    -fx-background-color: linear-gradient(to right, #2C4A7E, #5A7EC7);
+    -fx-text-fill: white;
+    -fx-border-color: #2C4A7E;
+    -fx-effect: dropshadow(gaussian, #2C4A7E, 8, 0.25, 0, 2);
+}
+
+/* Card selection style (for avion, pilote, personnel) */
+.card.selected {
+    -fx-border-color: linear-gradient(to right, #2C4A7E, #5A7EC7);
+    -fx-border-width: 3;
+    -fx-background-color: #eaf1fb;
+    -fx-effect: dropshadow(gaussian, #2C4A7E, 16, 0.25, 0, 4);
+    -fx-scale-x: 1.07;
+    -fx-scale-y: 1.07;
+    -fx-translate-y: -6;
+}
+
+.flow-pane,
+.flowpane,
+FlowPane {
+    -fx-background-color: #e0e0e0 !important;
+}
+
+.selected-mini-card {
+    -fx-background-color: rgba(255, 255, 255, 0.85);
+    -fx-border-color: #5A7EC7;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 6 14 6 6;
+    -fx-alignment: center;
+    -fx-spacing: 8;
+    -fx-effect: dropshadow(gaussian, #b3c6e0, 4, 0.10, 0, 1);
+    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-min-height: 38px;
+    -fx-max-height: 38px;
+    -fx-margin: 0 8 0 0;
+}
+
+.mini-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #2C4A7E;
+    -fx-padding: 0 2 0 0;
+}

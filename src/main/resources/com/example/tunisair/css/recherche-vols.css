@@ -1,0 +1,170 @@
+/* Tunisair Premium Flight Search - Super Styling */
+
+/* Palette de couleurs améliorée */
+* {
+    -primary-dark: #0F2B46;
+    -primary-main: #1A4D6E;
+    -primary-light: #2B6A8F;
+    -secondary-dark: #3D8AA4;
+    -secondary-main: #4DA7C4;
+    -secondary-light: #6FC2DB;
+    -accent-color: #00D4C5;
+    -accent-dark: #00B4A6;
+    -white: #F0F7FB;
+    -off-white: #E4EFF6;
+    -light-gray: #D0E3ED;
+    -dark-gray: #2C3E50;
+    -transparent-white: rgba(240, 247, 251, 0.97);
+    -shadow-color: rgba(15, 43, 70, 0.2);
+    -neon-effect: radial-gradient(radius 150%, #00D4C555, transparent 80%);
+}
+
+/* Animations clés */
+@keyframes fade-glow {
+    0% { -fx-effect: dropshadow(gaussian, #00D4C533, 0, 0, 0, 0); }
+    50% { -fx-effect: dropshadow(gaussian, #00D4C555, 20, 0, 0, 5); }
+    100% { -fx-effect: dropshadow(gaussian, #00D4C533, 0, 0, 0, 0); }
+}
+
+/* Structure principale */
+.root {
+    -fx-font-family: "Segoe UI Variable", "Helvetica Neue", Arial;
+    -fx-background-color: linear-gradient(45deg, -off-white 0%, -white 100%);
+}
+
+VBox {
+    -fx-background-color: -transparent-white;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, -shadow-color, 30, 0, 0, 10);
+    -fx-padding: 40px;
+    -fx-border-width: 3px;
+    -fx-border-color: linear-gradient(to right, -secondary-main, -accent-color);
+}
+
+/* En-tête dynamique */
+.header {
+    -fx-font-size: 24px;
+    -fx-text-fill: -primary-dark;
+    -fx-effect: dropshadow(gaussian, -white, 10, 0, 0, 2);
+    -fx-padding: 0 0 30px 0;
+    -fx-background-color: linear-gradient(to right, -primary-main, -secondary-dark);
+    -fx-background-radius: 15px;
+    -fx-text-fill: -white;
+    -fx-padding: 20px;
+}
+
+/* Champs de formulaire holographiques */
+TextField, DatePicker {
+    -fx-background-color: -transparent-white;
+    -fx-border-color: -secondary-main;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: innershadow(gaussian, #4DA7C433, 10, 0, 0, 2);
+    -fx-prompt-text-fill: #2B6A8FAA;
+}
+
+TextField:focus, DatePicker:focus {
+    -fx-border-color: -accent-color;
+    -fx-effect: innershadow(gaussian, #00D4C533, 15, 0, 0, 3);
+    -fx-background-color: -white;
+}
+
+/* Bouton cybernétique */
+Button {
+    -fx-background-color: linear-gradient(to bottom right, -accent-color, -secondary-main);
+    -fx-background-radius: 12px;
+    -fx-text-fill: -primary-dark;
+    -fx-font-weight: 800;
+    -fx-font-size: 16px;
+    -fx-padding: 18px 35px;
+    -fx-border-width: 2px;
+    -fx-border-color: -white;
+    -fx-effect: dropshadow(gaussian, -accent-color, 15, 0, 0, 5);
+    -fx-cursor: hand;
+    -fx-transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+Button:hover {
+    -fx-background-color: linear-gradient(to bottom right, -accent-dark, -secondary-dark);
+    -fx-text-fill: -white;
+    -fx-effect: dropshadow(gaussian, -accent-color, 25, 0, 0, 8);
+    -fx-translate-y: -2px;
+}
+
+Button:pressed {
+    -fx-effect: dropshadow(gaussian, -accent-color, 10, 0, 0, 3);
+    -fx-translate-y: 1px;
+}
+
+/* Tableau futuriste */
+TableView {
+    -fx-background-color: -transparent-white;
+    -fx-background-radius: 15px;
+    -fx-border-color: -secondary-main;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, -shadow-color, 20, 0, 0, 5);
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #00D4C522;
+    -fx-background-insets: 0;
+    -fx-border-color: -accent-color;
+    -fx-border-width: 0 0 0 3px;
+}
+
+.table-cell {
+    -fx-text-fill: -primary-dark;
+    -fx-font-weight: 500;
+}
+
+/* Effets spéciaux */
+.highlight {
+    -fx-effect: dropshadow(gaussian, -accent-color, 20, 0.3, 0, 0);
+}
+
+.glow-animation {
+    -fx-animation: fade-glow 2s infinite;
+}
+
+/* Curseur personnalisé */
+*:hover {
+    -fx-cursor: hand;
+}
+
+/* Scrollbar lumineuse */
+.scroll-bar .thumb {
+    -fx-background-color: -accent-color;
+    -fx-background-insets: 0;
+    -fx-effect: innershadow(gaussian, -white, 5, 0, 0, 1);
+}
+
+/* DatePicker amélioré */
+DatePicker .arrow-button {
+    -fx-background-color: linear-gradient(to bottom, -accent-color, -secondary-main);
+    -fx-effect: dropshadow(gaussian, -accent-color, 10, 0, 0, 3);
+}
+
+DatePicker-popup {
+    -fx-background-color: -transparent-white;
+    -fx-border-color: -accent-color;
+}
+
+/* Effet de vague animé */
+.wave-effect {
+    -fx-background-color: linear-gradient(to right,
+    transparent 0%,
+    #00D4C510 25%,
+    #00D4C530 50%,
+    #00D4C510 75%,
+    transparent 100%
+    );
+    -fx-background-size: 200% auto;
+    -fx-animation: wave 3s infinite linear;
+}
+
+@keyframes wave {
+    from { -fx-background-position: 0 0; }
+    to { -fx-background-position: -200% 0; }
+}

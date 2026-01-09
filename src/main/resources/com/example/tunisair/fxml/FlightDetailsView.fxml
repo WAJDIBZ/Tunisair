@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<DialogPane fx:id="dialogPane" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.tunisair.Controller.FlightDetailsController" styleClass="flight-details-dialog">
+    <content>
+        <VBox spacing="16" style="-fx-padding: 16;">
+            <Label fx:id="flightCodeLabel" styleClass="flight-code"/>
+            <HBox spacing="12">
+                <VBox spacing="4">
+                    <Label fx:id="routeLabel"/>
+                    <Label fx:id="datesLabel"/>
+                    <Label fx:id="passengersLabel"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Plane:" styleClass="section-title"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <ImageView fx:id="planeImage" fitHeight="40" fitWidth="60" styleClass="modal-avatar"/>
+                        <VBox>
+                            <Label fx:id="planeImmatLabel"/>
+                            <Label fx:id="planeModelLabel"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+            <HBox spacing="12">
+                <VBox spacing="4">
+                    <Label text="Pilots:" styleClass="section-title"/>
+                    <HBox spacing="8" fx:id="pilotsBox"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Crew:" styleClass="section-title"/>
+                    <HBox spacing="8" fx:id="crewBox"/>
+                </VBox>
+            </HBox>
+            <Button text="Close" onAction="#closeDialog" styleClass="close-btn"/>
+        </VBox>
+    </content>
+</DialogPane>

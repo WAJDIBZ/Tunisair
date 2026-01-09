@@ -1,0 +1,235 @@
+/* ────────────────────────────────────────────────────────── */
+/*                Tunisair Premium Login Screen Styling      */
+/* ────────────────────────────────────────────────────────── */
+
+/* Unified color palette */
+* {
+    -tunisair-dark-blue: #00264D; /* Primary dark blue for backgrounds */
+    -tunisair-blue: #003366; /* Main brand blue for text and borders */
+    -tunisair-light-blue: #0055B3; /* Lighter blue for hover states */
+    -tunisair-red: #CE1126; /* Brand red for errors */
+    -tunisair-red-dark: #A60D1E; /* Darker red for other uses */
+    -accent-gold: #F0C14B; /* Gold for accents and focus states */
+    -white: #FFFFFF; /* Clean white for backgrounds */
+    -off-white: #F8F9FA; /* Soft off-white for input fields */
+    -light-gray: #E9ECEF; /* Light gray for backgrounds */
+    -medium-gray: #DEE2E6; /* Gray for borders */
+    -dark-gray: #343A40; /* Dark gray for text */
+    -shadow-color: rgba(0, 0, 0, 0.15); /* Subtle shadow for depth */
+    -card-bg: rgba(255, 255, 255, 0.92); /* Slightly translucent card background */
+}
+
+/* Root container */
+.login-root {
+    -fx-font-family: "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -tunisair-dark-blue; /* Consistent dark blue background */
+}
+
+/* Navigation bar */
+.navbar {
+    -fx-background-color: -tunisair-dark-blue; /* Solid dark blue for consistency */
+    -fx-padding: 10 20;
+    -fx-effect: dropshadow(gaussian, -shadow-color, 8, 0.2, 0, 2);
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: -medium-gray;
+}
+
+.navbar-title {
+    -fx-text-fill: -white;
+    -fx-font-size: 16px; /* Slightly smaller for professionalism */
+    -fx-font-weight: 700;
+    -fx-effect: none; /* Removed shadow for cleaner look */
+}
+
+.navbar-subtitle {
+    -fx-text-fill: -light-gray;
+    -fx-font-size: 12px;
+}
+
+/* Background image */
+.background-image {
+    -fx-opacity: 0.5; /* Softer opacity for subtlety */
+    -fx-effect: dropshadow(gaussian, -shadow-color, 20, 0.2, 0, 0);
+}
+
+/* Login card */
+.login-card {
+    -fx-background-color: -card-bg;
+    -fx-background-radius: 10; /* Softer corners */
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, -shadow-color, 10, 0.2, 0, 4);
+    -fx-border-width: 1;
+    -fx-border-color: -medium-gray; /* Neutral border */
+    -fx-padding: 20;
+}
+
+/* Card title */
+.login-title {
+    -fx-font-size: 24px; /* Slightly smaller for professionalism */
+    -fx-font-weight: 700;
+    -fx-text-fill: -tunisair-blue;
+    -fx-padding: 0 0 10 0;
+    -fx-effect: none; /* Removed shadow for cleaner look */
+}
+
+/* Subtitle */
+.login-subtitle {
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+    -fx-text-fill: -dark-gray;
+    -fx-opacity: 0.8;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Text input fields */
+.text-field, .password-field {
+    -fx-background-color: -off-white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: -medium-gray;
+    -fx-border-width: 1;
+    -fx-padding: 10 12;
+    -fx-font-size: 13px;
+    -fx-prompt-text-fill: rgba(0, 38, 77, 0.6);
+    -fx-effect: dropshadow(gaussian, -shadow-color, 4, 0.1, 0, 1);
+}
+
+.text-field:hover, .password-field:hover {
+    -fx-background-color: -white;
+    -fx-border-color: -tunisair-blue;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: -accent-gold;
+    -fx-border-width: 1.5;
+    -fx-background-color: -white;
+    -fx-effect: dropshadow(gaussian, rgba(240, 193, 75, 0.2), 6, 0, 0, 0);
+    -fx-focus-color: -accent-gold;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Login button */
+.button {
+    -fx-background-color: -tunisair-blue; /* Calming brand blue */
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 0;
+    -fx-text-fill: -white;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+    -fx-min-width: 180px;
+    -fx-effect: dropshadow(gaussian, -shadow-color, 4, 0.2, 0, 2);
+}
+
+.button:hover {
+    -fx-background-color: -tunisair-light-blue; /* Lighter blue for hover */
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.button:pressed {
+    -fx-translate-y: 1px;
+    -fx-effect: dropshadow(gaussian, -shadow-color, 2, 0.1, 0, 1);
+}
+
+/* Error message */
+.error-label {
+    -fx-text-fill: -tunisair-red;
+    -fx-font-size: 12px;
+    -fx-padding: 5 0;
+}
+
+/* Field labels */
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -tunisair-blue;
+    -fx-padding: 5 0;
+}
+
+/* Decorative line */
+.decorative-line {
+    -fx-background-color: -accent-gold;
+    -fx-opacity: 0.6;
+    -fx-min-height: 1px;
+    -fx-padding: 0;
+    -fx-margin: 10 0;
+}
+
+/* Remove pseudo-element (not supported in JavaFX) */
+.login-card:before {
+    -fx-background-color: transparent; /* Fallback to avoid errors */
+}
+
+/* Remember me checkbox */
+.remember-checkbox {
+    -fx-text-fill: -dark-gray;
+    -fx-font-size: 12px;
+}
+
+.remember-checkbox .box {
+    -fx-background-color: -off-white;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-border-color: -medium-gray;
+}
+
+.remember-checkbox:focused .mark {
+    -fx-background-color: -tunisair-blue;
+}
+
+.remember-checkbox:focused .box {
+    -fx-background-color: -light-gray;
+    -fx-border-color: -tunisair-blue;
+}
+
+/* Forgot password link */
+.forgot-password {
+    -fx-text-fill: -tunisair-blue;
+    -fx-font-size: 12px;
+    -fx-underline: false;
+    -fx-cursor: hand;
+}
+
+.forgot-password:hover {
+    -fx-text-fill: -tunisair-light-blue;
+    -fx-underline: true;
+}
+
+/* Footer */
+.footer {
+    -fx-background-color: -tunisair-dark-blue;
+    -fx-padding: 8 20;
+    -fx-border-width: 1 0 0 0;
+    -fx-border-color: -medium-gray;
+    -fx-text-fill: -light-gray;
+    -fx-font-size: 12px;
+}
+
+/* Logo */
+.logo-image {
+    -fx-effect: dropshadow(gaussian, -shadow-color, 4, 0.2, 0, 1);
+}
+
+/* VBox layout */
+VBox {
+    -fx-spacing: 15; /* Consistent spacing */
+    -fx-alignment: center;
+}
+
+/* Scrollbar (if applicable) */
+.scroll-bar {
+    -fx-background-color: -off-white;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -medium-gray;
+    -fx-background-radius: 5;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -dark-gray;
+}

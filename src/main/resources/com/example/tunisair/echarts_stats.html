@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques Tunisair</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            background: #f7f9fa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 24px;
+            box-sizing: border-box;
+            justify-content: center;
+            align-items: flex-start;
+            background: #fff;
+            min-height: 100vh;
+        }
+
+        .chart-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            padding: 16px;
+            flex: 1 1 350px;
+            min-width: 340px;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            height: 380px;
+        }
+
+        .dashboard-header {
+            width: 100%;
+            color: #fff;
+            background: #005f99;
+            padding: 18px 32px;
+            font-size: 1.5em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+            border-radius: 0 0 12px 12px;
+            text-align: left;
+        }
+
+        @media (max-width: 1200px) {
+            .chart-box {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .dashboard {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .chart-box {
+                min-width: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-header" id="dashboardHeader">Statistiques</div>
+    <div class="dashboard">
+        <div class="chart-box">
+            <div id="volsParJour" style="width:100%;height:100%"></div>
+        </div>
+        <div class="chart-box">
+            <div id="tauxOccupation" style="width:100%;height:100%"></div>
+        </div>
+        <div class="chart-box">
+            <div id="topDest" style="width:100%;height:100%"></div>
+        </div>
+        <div class="chart-box">
+            <div id="personnelType" style="width:100%;height:100%"></div>
+        </div>
+        <div class="chart-box">
+            <div id="heuresPilotes" style="width:100%;height:100%"></div>
+        </div>
+        <!-- Advanced statistics -->
+        <div class="chart-box">
+            <div id="volsParAvion" style="width:100%;height:100%"></div>
+        </div>
+        <div class="chart-box">
+            <div id="moyennePassagers" style="width:100%;height:100%"></div>
+        </div>
+        <div class="chart-box">
+            <div id="volsAnnulesParJour" style="width:100%;height:100%"></div>
+        </div>
+    </div>
+    <script>
+        // Tunisair ECharts theme
+        echarts.registerTheme('tunisair', {
+            color: ['#005f99', '#00aaff', '#f7b731', '#e17055', '#636e72'],
+            backgroundColor: '#fff',
+            textStyle: { fontFamily: 'Segoe UI, Arial, sans-serif' },
+            title: { textStyle: { color: '#005f99' } },
+            legend: { textStyle: { color: '#333' } },
+            tooltip: { backgroundColor: '#005f99', borderColor: '#00aaff', textStyle: { color: '#fff' } },
+            grid: { borderColor: '#eee' }
+        });
+        function renderStats(data) {
+            // Header update
+            if (data && data.volsParJour && data.volsParJour.length > 0) {
+                let d0 = data.volsParJour[0].date, d1 = data.volsParJour[data.volsParJour.length - 1].date;
+                let m = new Date(d0).toLocaleString('fr-FR', { month: 'long', year: 'numeric' });
+                document.getElementById('dashboardHeader').textContent = 'Statistiques – ' + m;
+            }
+            // Line chart: vols par jour
+            let volsDates = data.volsParJour.map(e => e.date), volsCounts = data.volsParJour.map(e => e.count);
+            echarts.init(document.getElementById('volsParJour'), 'tunisair').setOption({
+                title: { text: 'Vols programmés (30 jours)', left: 'center' },
+                xAxis: { type: 'category', data: volsDates, axisLabel: { rotate: 45 } },
+                yAxis: { type: 'value' },
+                series: [{ data: volsCounts, type: 'line', smooth: true, areaStyle: {} }],
+                tooltip: { trigger: 'axis' },
+                grid: { left: 40, right: 20, top: 50, bottom: 40 }
+            });
+            // Gauge: taux d’occupation
+            echarts.init(document.getElementById('tauxOccupation'), 'tunisair').setOption({
+                title: { text: 'Taux d’occupation des avions', left: 'center' },
+                series: [{
+                    type: 'gauge',
+                    progress: { show: true, width: 18 },
+                    axisLine: { lineStyle: { width: 18 } },
+                    detail: { valueAnimation: true, formatter: '{value} %', fontSize: 24 },
+                    data: [{ value: data.tauxOccupation }],
+                    min: 0, max: 100
+                }]
+            });
+            // Bar: top destinations
+            echarts.init(document.getElementById('topDest'), 'tunisair').setOption({
+                title: { text: 'Top 5 destinations', left: 'center' },
+                xAxis: { type: 'category', data: data.topDest.map(e => e.destination) },
+                yAxis: { type: 'value' },
+                series: [{ data: data.topDest.map(e => e.count), type: 'bar', barWidth: 32 }],
+                tooltip: { trigger: 'axis' },
+                grid: { left: 40, right: 20, top: 50, bottom: 40 }
+            });
+            // Pie: personnel type
+            echarts.init(document.getElementById('personnelType'), 'tunisair').setOption({
+                title: { text: 'Répartition Personnel', left: 'center' },
+                series: [{
+                    name: 'Type',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    label: { show: true, position: 'outside', formatter: '{b}: {c} ({d}%)' },
+                    data: data.personnelType.map(e => ({ name: e.type, value: e.count }))
+                }],
+                tooltip: { trigger: 'item' }
+            });
+            // Stacked bar: heures de vol par pilote (top 5)
+            echarts.init(document.getElementById('heuresPilotes'), 'tunisair').setOption({
+                title: { text: 'Heures de vol (Top 5 pilotes)', left: 'center' },
+                xAxis: { type: 'category', data: data.heuresPilotes.map(e => e.pilot) },
+                yAxis: { type: 'value' },
+                series: [{
+                    data: data.heuresPilotes.map(e => e.hours),
+                    type: 'bar',
+                    barWidth: 32,
+                    itemStyle: { color: '#00aaff' }
+                }],
+                tooltip: { trigger: 'axis' },
+                grid: { left: 40, right: 20, top: 50, bottom: 40 }
+            });
+            // Advanced charts
+            // Bar: vols par avion
+            echarts.init(document.getElementById('volsParAvion'), 'tunisair').setOption({
+                title: { text: 'Vols par Avion (Top 5)', left: 'center' },
+                series: [{
+                    name: 'Avion',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    label: { show: true, position: 'outside', formatter: '{b}: {c} ({d}%)' },
+                    data: (data.volsParAvion || []).map(e => ({ name: e.avion, value: e.count }))
+                }],
+                tooltip: { trigger: 'item' }
+            });
+            // Advanced: Gauge moyenne passagers
+            echarts.init(document.getElementById('moyennePassagers'), 'tunisair').setOption({
+                title: { text: 'Moyenne passagers/vol', left: 'center' },
+                series: [{
+                    type: 'gauge',
+                    progress: { show: true, width: 18 },
+                    axisLine: { lineStyle: { width: 18 } },
+                    detail: { valueAnimation: true, formatter: '{value}', fontSize: 24 },
+                    data: [{ value: data.moyennePassagers }],
+                    min: 0, max: 300
+                }]
+            });
+            // Advanced: Bar chart vols annulés par jour
+            echarts.init(document.getElementById('volsAnnulesParJour'), 'tunisair').setOption({
+                title: { text: 'Vols annulés par jour', left: 'center' },
+                xAxis: { type: 'category', data: (data.volsAnnulesParJour || []).map(e => e.date) },
+                yAxis: { type: 'value' },
+                series: [{ data: (data.volsAnnulesParJour || []).map(e => e.count), type: 'bar', barWidth: 32, itemStyle: { color: '#e17055' } }],
+                tooltip: { trigger: 'axis' },
+                grid: { left: 40, right: 20, top: 50, bottom: 40 }
+            });
+        }
+    </script>
+</body>
+
+</html>

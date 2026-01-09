@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.tunisair.Controller.VolController"
+      spacing="20" styleClass="main-container" stylesheets="@../css/vols.css">
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- Header with logo placeholder -->
+    <HBox alignment="CENTER" styleClass="header">
+        <Label text="TUNISAIR" styleClass="logo-text">
+            <font>
+                <Font name="System Bold" size="24"/>
+            </font>
+            <textFill>white</textFill>
+        </Label>
+        <Label text=" • GESTION DES VOLS" styleClass="header-text">
+            <font>
+                <Font size="18"/>
+            </font>
+            <textFill>white</textFill>
+        </Label>
+    </HBox>
+
+    <!-- Toolbar with actions -->
+    <HBox spacing="15" styleClass="toolbar" alignment="CENTER_LEFT">
+        <Button text="Nouveau vol" onAction="#handleNewVol" styleClass="action-button, add-button"/>
+        <Button text="Modifier" onAction="#handleEditVol" styleClass="action-button, edit-button"/>
+        <Button text="Supprimer" onAction="#handleDeleteVol" styleClass="action-button, delete-button"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Rechercher un vol..." onKeyReleased="#handleSearch" styleClass="search-field"/>
+    </HBox>
+
+    <!-- Table with flight information -->
+    <TableView fx:id="volTable" VBox.vgrow="ALWAYS" styleClass="vol-table">
+        <placeholder>
+            <Label text="Aucun vol disponible" styleClass="placeholder-label"/>
+        </placeholder>
+        <columns>
+            <TableColumn text="N° Vol" fx:id="colNumero" prefWidth="100" styleClass="column"/>
+            <TableColumn text="Origine" fx:id="colOrigine" prefWidth="150" styleClass="column"/>
+            <TableColumn text="Destination" fx:id="colDestination" prefWidth="150" styleClass="column"/>
+            <TableColumn text="Départ" fx:id="colDepart" prefWidth="150" styleClass="column"/>
+            <TableColumn text="Arrivée" fx:id="colArrivee" prefWidth="150" styleClass="column"/>
+            <TableColumn text="Statut" fx:id="colStatut" prefWidth="100" styleClass="column"/>
+        </columns>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox styleClass="status-bar" alignment="CENTER_RIGHT">
+        <Label fx:id="statusLabel" text="Prêt" styleClass="status-text"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="28" alignment="CENTER" styleClass="wizard-step" style="-fx-background-color: linear-gradient(to bottom right, #f8fafc, #eaf1fb); -fx-background-radius: 18; -fx-padding: 36 44; -fx-effect: dropshadow(gaussian, #b3c6e0, 18, 0.18, 0, 6);">
+    <Label text="Détails du vol" styleClass="step-title" style="-fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: #2C4A7E; -fx-padding: 0 0 18 0;" />
+    <GridPane hgap="16" vgap="14">
+        <Label text="Origine:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <ComboBox fx:id="origineCombo" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="Sélectionner un aéroport" />
+        <Label fx:id="origineMsg" text="" styleClass="input-msg" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+        <Label text="Destination:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <TextField fx:id="destinationField" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+        <Label fx:id="destinationMsg" text="" styleClass="input-msg" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+        <Label text="Date départ:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+        <HBox spacing="5" GridPane.rowIndex="4" GridPane.columnIndex="1">
+            <DatePicker fx:id="dateDepartPicker" />
+            <TextField fx:id="heureDepartField" promptText="HH:mm" maxWidth="60" />
+        </HBox>
+        <Label fx:id="departMsg" text="" styleClass="input-msg" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+
+        <Label text="Date arrivée:" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+        <HBox spacing="5" GridPane.rowIndex="6" GridPane.columnIndex="1">
+            <DatePicker fx:id="dateArriveePicker" />
+            <TextField fx:id="heureArriveeField" promptText="HH:mm" maxWidth="60" />
+        </HBox>
+        <Label fx:id="arriveeMsg" text="" styleClass="input-msg" GridPane.rowIndex="7" GridPane.columnIndex="1" />
+
+        <Label text="Passagers attendus:" GridPane.rowIndex="8" GridPane.columnIndex="0" />
+        <TextField fx:id="passengersField" GridPane.rowIndex="8" GridPane.columnIndex="1" />
+        <Label fx:id="passengersMsg" text="" styleClass="input-msg" GridPane.rowIndex="9" GridPane.columnIndex="1" />
+    </GridPane>
+    <HBox spacing="18" alignment="CENTER_RIGHT">
+        <Button text="Suivant" fx:id="nextBtn1" disable="true" styleClass="btn btn-primary" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-background-radius: 8;" />
+    </HBox>
+</VBox>

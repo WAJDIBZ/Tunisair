@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+<?import javafx.scene.control.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.tunisair.Controller.StatsController">
+    <top>
+        <HBox spacing="16" style="-fx-background-color: #005f99; -fx-padding: 16; -fx-alignment: center-left;">
+            <Label text="Statistiques" style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;" />
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Du:" style="-fx-text-fill: white;"/>
+            <DatePicker fx:id="startDatePicker" />
+            <Label text="Au:" style="-fx-text-fill: white;"/>
+            <DatePicker fx:id="endDatePicker" />
+            <Button fx:id="refreshBtn" text="Rafraîchir" style="-fx-background-color: #00aaff; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </HBox>
+    </top>
+    <center>
+        <StackPane style="-fx-background-color: white;" StackPane.alignment="CENTER" BorderPane.alignment="CENTER">
+            <WebView fx:id="webView" maxWidth="1.7976931348623157E308" maxHeight="1.7976931348623157E308" />
+        </StackPane>
+    </center>
+</BorderPane>

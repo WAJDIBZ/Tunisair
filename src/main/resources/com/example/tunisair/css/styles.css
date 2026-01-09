@@ -1,0 +1,77 @@
+/* Boutons génériques */
+.button {
+    -fx-background-color: linear-gradient(to bottom right, #005f99, #0088cc);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 6 15 6 15;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom right, #0088cc, #005f99);
+}
+
+.button:pressed {
+    -fx-background-color: linear-gradient(to bottom right, #004f80, #006699);
+}
+
+/* TableView principale */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 10;
+}
+
+/* En‑têtes de colonnes */
+.table-view .column-header-background {
+    -fx-background-color: #f5f5f5;
+}
+
+.table-view .column-header,
+.table-view .column-header .label {
+    -fx-text-fill: #333333;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Lignes en damier */
+.table-row-cell:odd {
+    -fx-background-color: #fcfcfc;
+}
+
+.table-row-cell:even {
+    -fx-background-color: white;
+}
+
+/* Cellules */
+.table-cell {
+    -fx-padding: 8 10 8 10;
+    -fx-text-fill: #444444;
+    -fx-font-size: 13px;
+}
+
+/* Au survol d’une ligne */
+.table-row-cell:hover {
+    -fx-background-color: #e6f2ff;
+}
+
+/* Selection */
+.table-row-cell:selected {
+    -fx-background-color: #cce6ff;
+    -fx-text-fill: #000000;
+}
+
+/* ScrollBar stylisée */
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #0088cc;
+    -fx-background-radius: 5;
+}
+
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #0088cc;
+    -fx-background-radius: 5;
+}

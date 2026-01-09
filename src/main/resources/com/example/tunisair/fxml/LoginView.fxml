@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="login-root" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.tunisair.Controller.LoginController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="70" spacing="15" styleClass="navbar">
+            <padding>
+                <Insets left="20" right="20" />
+            </padding>
+            <ImageView fx:id="logoImageView" fitHeight="50" fitWidth="50" preserveRatio="true" styleClass="logo-image" />
+            <Label styleClass="navbar-title" text="Tunisair Manager" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label opacity="0.7" styleClass="navbar-subtitle" text="Administration" textFill="#afd10d" />
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <!-- Background Image -->
+            <ImageView fx:id="backgroundImageView" preserveRatio="false" styleClass="background-image" />
+
+
+            <AnchorPane maxHeight="450" maxWidth="400" prefHeight="449.0" prefWidth="376.0" styleClass="card, login-card" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+
+                <VBox alignment="CENTER" spacing="20" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30" AnchorPane.topAnchor="30">
+
+
+                    <Pane maxWidth="100" prefHeight="2" styleClass="decorative-line" />
+
+
+                    <Label styleClass="login-title" text="Bienvenue" />
+                    <Label styleClass="login-subtitle" text="Connectez-vous à votre compte" textFill="#666666" />
+
+                    <!-- Form  -->
+                    <VBox spacing="10">
+                        <Label styleClass="field-label" text="Nom d'utilisateur" />
+                        <TextField fx:id="usernameField" promptText="Entrez votre identifiant" styleClass="text-field" />
+                    </VBox>
+
+                    <VBox spacing="10">
+                        <Label styleClass="field-label" text="Mot de passe" />
+                        <PasswordField fx:id="passwordField" promptText="Entrez votre mot de passe" styleClass="password-field" />
+                    </VBox>
+
+                    <!-- Remember me & Forgot password -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <CheckBox styleClass="remember-checkbox" text="Se souvenir de moi" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Hyperlink styleClass="forgot-password" text="Mot de passe oublié?" />
+                    </HBox>
+
+                    <!-- Error -->
+                    <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" />
+
+                    <!-- Login Button -->
+                    <Button defaultButton="true" onAction="#handleLogin" styleClass="button" text="Se connecter" />
+                    <Button onAction="#handleRegister" styleClass="button" text="S'inscrire (Pilote ou Personnel)" />
+
+
+                    <Pane maxWidth="100" prefHeight="2" styleClass="decorative-line" />
+                </VBox>
+            </AnchorPane>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" prefHeight="40" spacing="10" styleClass="footer">
+            <Label opacity="0.8" text="© 2025 Tunisair. Tous droits réservés." textFill="white" />
+        </HBox>
+    </bottom>
+</BorderPane>

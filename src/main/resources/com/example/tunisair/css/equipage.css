@@ -1,0 +1,146 @@
+/* Palette "Nature Sophistiquée" - Professionnelle & Apaisante */
+.root {
+    -fx-primary-color: #708E7E;      /* Vert sage raffiné */
+    -fx-secondary-color: #A8A294;    /* Beige minéral */
+    -fx-accent-color: #C7A98A;       /* Terre cuite claire */
+    -fx-light-color: #F9F7F4;        /* Blanc naturel */
+    -fx-dark-color: #55665E;         /* Gris vert profond */
+    -fx-success-color: #8FAE9D;      /* Vert forêt clair */
+    -fx-warning-color: #DBC18A;      /* Doré discret */
+    -fx-error-color: #DDB3B3;        /* Rose poudré */
+}
+
+/* Structure principale */
+.main-container {
+    -fx-background-color: linear-gradient(to bottom right, #FDFCFA, #F5F3EF);
+    -fx-border-color: #E5E1DA;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(112,142,126,0.08), 8, 0, 0, 3);
+    -fx-padding: 25px;
+}
+
+/* En-tête amélioré */
+.header-container {
+    -fx-background-color: #F4F1EC;
+    -fx-border-color: #DAD5CD;
+    -fx-border-width: 0 0 2px 0;
+    -fx-padding: 18px 25px;
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.03), 0, 0, 0, 1);
+}
+
+.header-title {
+    -fx-text-fill: #55665E;
+    -fx-font-size: 1.5em;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.5), 0, 0, 0, 1);
+}
+
+/* Boutons redessinés */
+.primary-button {
+    -fx-background-color: linear-gradient(to bottom, #708E7E, #5F7A6B);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: 600;
+    -fx-padding: 10px 25px;
+    -fx-effect: dropshadow(gaussian, rgba(112,142,126,0.2), 4, 0, 0, 2);
+}
+
+.primary-button:hover {
+    -fx-background-color: #5F7A6B;
+    -fx-effect: dropshadow(gaussian, rgba(112,142,126,0.3), 6, 0, 0, 3);
+}
+
+.secondary-button {
+    -fx-background-color: #E8E5DF;
+    -fx-text-fill: #707A6B;
+    -fx-border-color: #DAD5CD;
+    -fx-border-width: 1.5px;
+}
+
+.danger-button {
+    -fx-background-color: linear-gradient(to bottom, #DDB3B3, #D19E9E);
+    -fx-text-fill: #7A5D5D;
+}
+
+/* Champ de recherche élégant */
+.search-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DAD5CD;
+    -fx-border-radius: 24px;
+    -fx-prompt-text-fill: #A8A294;
+    -fx-font-size: 14px;
+    -fx-padding: 8px 20px;
+    -fx-effect: innershadow(gaussian, rgba(112,142,126,0.05), 2, 0, 0, 1);
+}
+
+.search-field:focused {
+    -fx-border-color: #708E7E;
+    -fx-effect: dropshadow(gaussian, rgba(112,142,126,0.1), 4, 0, 0, 1);
+}
+
+/* Tableau professionnel */
+.membres-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E5E1DA;
+    -fx-border-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(112,142,126,0.05), 5, 0, 0, 2);
+}
+
+.table-column {
+    -fx-background-color: linear-gradient(to bottom, #F4F1EC, #E8E5DF);
+    -fx-text-fill: #55665E;
+    -fx-font-weight: 500;
+    -fx-border-color: #E5E1DA;
+}
+
+.membres-table .table-row-cell:even {
+    -fx-background-color: #F9F7F4;
+}
+
+.membres-table .table-row-cell:selected {
+    -fx-background-color: #EFF2E9;
+    -fx-border-color: #708E7E;
+}
+
+/* Barre de statut */
+.status-bar {
+    -fx-background-color: #F4F1EC;
+    -fx-border-color: #DAD5CD;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 10px 15px;
+}
+
+.status-text, .copyright-text {
+    -fx-text-fill: #7A8780;
+    -fx-font-size: 0.95em;
+}
+
+/* Effets de survol */
+.button:hover {
+    -fx-translate-y: -1px;
+    -fx-cursor: hand;
+}
+
+/* Icônes harmonisées */
+FontIcon {
+    -fx-icon-color: #708E7E;
+    -fx-icon-size: 18px;
+}
+
+.primary-button FontIcon {
+    -fx-icon-color: #FFFFFF;
+}
+
+/* Empêche les colonnes de s’aplatir */
+.table-view {
+    -fx-column-resize-policy: UNCONSTRAINED_RESIZE;
+}
+
+/* Taille minimum pour la colonne Statut */
+.table-view .column-header, .table-view .table-cell {
+    /* exemple : la 5e colonne (Statut) doit avoir min-width */
+}
+
+
+.col-statut {
+    -fx-min-width: 200px;
+}

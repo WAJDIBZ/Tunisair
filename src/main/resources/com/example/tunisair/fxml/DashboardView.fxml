@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import org.kordamp.bootstrapfx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import org.kordamp.bootstrapfx.BootstrapFX?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.tunisair.Controller.DashboardController"
+            styleClass="border-pane, bg-light"
+            stylesheets="@../css/dashboard.css">
+
+    <stylesheets>
+        <BootstrapFX fx:factory="bootstrapFXStylesheet"/>
+    </stylesheets>
+
+    <top>
+        <VBox>
+            <HBox styleClass="top-bar" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20" />
+                </padding>
+                <ImageView fitHeight="40" preserveRatio="true">
+                    <Image url="@../images/logo-tunisair-white.png" />
+                </ImageView>
+                <Label text="TUNISAIR" styleClass="brand-text">
+                    <HBox.margin>
+                        <Insets left="10" />
+                    </HBox.margin>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <HBox styleClass="top-menu" spacing="10" alignment="CENTER">
+                    <Button styleClass="btn, btn-icon">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-bell" iconSize="16"/>
+                        </graphic>
+                        <tooltip>
+                            <Tooltip text="Notifications" />
+                        </tooltip>
+                    </Button>
+                    <Button styleClass="btn, btn-icon">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-cog" iconSize="16"/>
+                        </graphic>
+                        <tooltip>
+                            <Tooltip text="Paramètres" />
+                        </tooltip>
+                    </Button>
+                    <Separator orientation="VERTICAL" />
+                    <HBox styleClass="user-profile" alignment="CENTER" spacing="10">
+                        <ImageView styleClass="avatar" fitHeight="30" fitWidth="30">
+                            <Image url="@../images/user-avatar.webp" />
+                        </ImageView>
+                        <Label text="Admin" styleClass="user-name" />
+                        <FontIcon iconLiteral="fas-chevron-down" iconSize="12"/>
+                    </HBox>
+                    <!-- Changed btn-danger to btn-neutral -->
+                    <Button text="Déconnexion" onAction="#handleLogout" styleClass="btn, btn-neutral">
+                        <graphic>
+                            <FontIcon iconLiteral="fas-sign-out-alt" iconSize="16"/>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </HBox>
+            <HBox styleClass="navigation-bar" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="10" right="20" bottom="10" left="20" />
+                </padding>
+                <Label styleClass="breadcrumb">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-home" iconSize="14"/>
+                    </graphic>
+                    <text>Dashboard</text>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <HBox styleClass="date-time-bar" alignment="CENTER_RIGHT" spacing="20">
+                    <HBox alignment="CENTER" spacing="5">
+                        <FontIcon iconLiteral="fas-calendar-alt" iconSize="16" styleClass="date-icon" />
+                        <Label fx:id="dateLabel" styleClass="date-value styled-date" />
+                    </HBox>
+                    <HBox alignment="CENTER" spacing="5">
+                        <FontIcon iconLiteral="fas-clock" iconSize="16" styleClass="clock-icon" />
+                        <Label fx:id="clockLabel" styleClass="date-value styled-clock" />
+                    </HBox>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220">
+            <padding>
+                <Insets top="25" right="15" bottom="25" left="15" />
+            </padding>
+            <Label text="MENU PRINCIPAL" styleClass="sidebar-header" />
+            <VBox styleClass="nav-buttons" spacing="8">
+                <Button text="Dashboard" styleClass="nav-button, active-nav" onAction="#showDashboard">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-tachometer-alt" iconSize="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Vols" styleClass="nav-button" onAction="#showVols">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-plane" iconSize="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Avions" styleClass="nav-button" onAction="#showAvions">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-fighter-jet" iconSize="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Équipages et Pilotes" styleClass="nav-button" onAction="#showEquipages">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-users" iconSize="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Passagers" styleClass="nav-button" onAction="#showPassagers">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-user" iconSize="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Programmation" styleClass="nav-button" onAction="#showProgrammation">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-calendar-plus" iconSize="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Calendrier des vols" styleClass="nav-button" onAction="#showFlightCalendar">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-calendar-alt" iconSize="16"/>
+                    </graphic>
+                </Button>
+            </VBox>
+            <Separator styleClass="sidebar-separator" />
+            <Label text="OUTILS" styleClass="sidebar-header" />
+            <VBox styleClass="nav-buttons" spacing="8">
+                <Button text="Recherche" styleClass="nav-button" onAction="#showRecherche">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-search" iconSize="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Rapports" styleClass="nav-button" onAction="#showRapports">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-file-alt" iconSize="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Statistiques" styleClass="nav-button" onAction="#showStatistiques">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-chart-bar" iconSize="16"/>
+                    </graphic>
+                </Button>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS" />
+            <VBox styleClass="sidebar-footer">
+                <Button text="Aide" styleClass="btn, btn-info">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-question-circle" iconSize="16"/>
+                    </graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="mainContent" styleClass="main-content">
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25" />
+            </padding>
+            <ScrollPane fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS" StackPane.alignment="CENTER">
+                <VBox spacing="25" VBox.vgrow="ALWAYS">
+                    <fx:include fx:id="statsView" source="StatsView.fxml" VBox.vgrow="ALWAYS" />
+                    <fx:include fx:id="flightCalendarView" source="FlightCalendarView.fxml" visible="false" VBox.vgrow="ALWAYS" />
+                </VBox>
+            </ScrollPane>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20" />
+            </padding>
+            <Label text="© 2025 Tunisair. Tous droits réservés." />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="Version 2.5.0" />
+        </HBox>
+    </bottom>
+</BorderPane>

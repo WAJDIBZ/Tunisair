@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.tunisair.Controller.SimpleRegistrationController" alignment="CENTER" spacing="30" styleClass="simple-registration-root" stylesheets="@../css/simple-registration.css">
+    <Label text="S'inscrire en tant que :" styleClass="registration-title" />
+    <HBox alignment="CENTER" spacing="40">
+        <Button fx:id="registerPiloteBtn" text="Pilote" minWidth="120" minHeight="40" styleClass="register-type-btn" onAction="#showPiloteForm" />
+        <Button fx:id="registerPersonnelBtn" text="Personnel" minWidth="120" minHeight="40" styleClass="register-type-btn" onAction="#showPersonnelForm" />
+    </HBox>
+    <StackPane fx:id="formPane" minWidth="400" />
+</VBox>

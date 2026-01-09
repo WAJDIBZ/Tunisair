@@ -1,0 +1,47 @@
+.registration-tabs {
+    -fx-background-color: #fff;
+}
+
+.table-toolbar {
+    -fx-padding: 12 12 8 12;
+    -fx-background-color: #f9f9fb;
+}
+
+.registration-table {
+    -fx-table-cell-border-color: #eee;
+    -fx-background-color: #fff;
+    -fx-selection-bar: #b30000;
+    -fx-selection-bar-non-focused: #e0e0e0;
+}
+
+.registration-table .table-row-cell:odd {
+    -fx-background-color: #f5f5fa;
+}
+
+.registration-table .table-row-cell:even {
+    -fx-background-color: #fff;
+}
+
+.table-action-button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-padding: 2 6 2 6;
+    -fx-graphic-text-gap: 0.5em;
+}
+
+.table-action-button:hover {
+    -fx-background-color: #f0f0f0;
+}
+
+.avatar-thumbnail {
+    -fx-background-radius: 50%;
+    -fx-effect: dropshadow(gaussian, #b30000, 2, 0, 0, 1);
+    -fx-border-color: #b30000;
+    -fx-border-width: 2;
+}
+
+.modal-form {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+    -fx-effect: dropshadow(gaussian, #b30000, 12, 0.2, 0, 2);
+    -fx-background-radius: 16;
+}

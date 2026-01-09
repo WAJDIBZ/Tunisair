@@ -1,0 +1,24 @@
+.stats-webview {
+    -fx-background-color: white;
+    -fx-border-color: #eee;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(gaussian, #005f99AA, 8, 0.2, 0, 2);
+}
+
+.date-picker,
+.button {
+    -fx-font-size: 14px;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6px;
+}
+
+.button {
+    -fx-background-color: #00aaff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button:hover {
+    -fx-background-color: #005f99;
+}

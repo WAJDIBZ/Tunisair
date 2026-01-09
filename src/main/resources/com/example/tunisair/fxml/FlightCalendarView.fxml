@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.tunisair.Controller.FlightCalendarController" stylesheets="@../css/calendar.css">
+    <top>
+        <HBox spacing="16" alignment="CENTER" styleClass="calendar-header">
+            <Button fx:id="prevMonthBtn" text="&#x25C0;" styleClass="calendar-nav"/>
+            <Label fx:id="monthYearLabel" styleClass="calendar-title"/>
+            <Button fx:id="nextMonthBtn" text="&#x25B6;" styleClass="calendar-nav"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox>
+            <GridPane fx:id="calendarGrid" styleClass="calendar-grid">
+                <children>
+                    <Label text="Mon" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="calendar-dow"/>
+                    <Label text="Tue" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="calendar-dow"/>
+                    <Label text="Wed" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="calendar-dow"/>
+                    <Label text="Thu" GridPane.columnIndex="3" GridPane.rowIndex="0" styleClass="calendar-dow"/>
+                    <Label text="Fri" GridPane.columnIndex="4" GridPane.rowIndex="0" styleClass="calendar-dow"/>
+                    <Label text="Sat" GridPane.columnIndex="5" GridPane.rowIndex="0" styleClass="calendar-dow"/>
+                    <Label text="Sun" GridPane.columnIndex="6" GridPane.rowIndex="0" styleClass="calendar-dow"/>
+                </children>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

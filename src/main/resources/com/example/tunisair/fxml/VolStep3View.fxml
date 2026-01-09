@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="28" alignment="CENTER" styleClass="wizard-step" style="-fx-background-color: linear-gradient(to bottom right, #f8fafc, #eaf1fb); -fx-background-radius: 18; -fx-padding: 36 44; -fx-effect: dropshadow(gaussian, #b3c6e0, 18, 0.18, 0, 6);">
+    <Label text="Choix des pilotes" styleClass="step-title" style="-fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: #2C4A7E; -fx-padding: 0 0 18 0;" />
+    <HBox fx:id="selectedPilotesPane" spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 0 0 8 0;" />
+    <FlowPane fx:id="piloteCardsPane" hgap="18" vgap="18" />
+    <HBox spacing="18" alignment="CENTER_RIGHT">
+        <Button text="Précédent" fx:id="prevBtn3" styleClass="btn btn-secondary" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-background-radius: 8;" />
+        <Button text="Suivant" fx:id="nextBtn3" disable="true" styleClass="btn btn-primary" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-background-radius: 8;" />
+    </HBox>
+</VBox>
