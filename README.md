@@ -94,7 +94,7 @@ Default values:
 
 - URL: `jdbc:mysql://localhost:3306/tunisairdb`
 - User: `root`
-- Password: *(empty)*
+- Password: _(empty)_
 
 Update them to match your local MySQL setup.
 
